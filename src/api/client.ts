@@ -183,7 +183,7 @@ export const api = {
   waAccounts: () => get<WaAccount[]>('/whatsapp/accounts'),
   waCreateAccount: (data: { name: string, phone: string, daily_limit: number }) =>
     post<WaAccount>('/whatsapp/accounts', data),
-  waUpdateAccount: (id: number, data: Partial<Pick<WaAccount, 'name' | 'enabled' | 'daily_limit' | 'min_interval_s'>>) =>
+  waUpdateAccount: (id: number, data: Partial<Pick<WaAccount, 'name' | 'enabled' | 'accepts_new' | 'daily_limit' | 'min_interval_s'>>) =>
     patch<WaAccount>(`/whatsapp/accounts/${id}`, data),
   waDeleteAccount: (id: number) => del(`/whatsapp/accounts/${id}`),
   waStartQr: (id: number) => post<{ qr: string }>(`/whatsapp/accounts/${id}/link-qr`),

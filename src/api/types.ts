@@ -77,6 +77,7 @@ export interface WaAccount {
   status: 'pending' | 'connecting' | 'connected' | 'disconnected' | 'logged_out' | 'banned'
   status_detail: string | null
   enabled: boolean
+  accepts_new: boolean   // false = solo sus clientes; los nuevos van a otra cuenta
   daily_limit: number
   min_interval_s: number
   sent_today: number

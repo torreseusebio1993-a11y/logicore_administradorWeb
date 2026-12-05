@@ -200,6 +200,10 @@ export default function WhatsAppPage () {
     mutationFn: (a: WaAccount) => api.waUpdateAccount(a.id, { enabled: !a.enabled }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['wa-accounts'] }),
   })
+  const newClients = useMutation({
+    mutationFn: (a: WaAccount) => api.waUpdateAccount(a.id, { accepts_new: !a.accepts_new }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['wa-accounts'] }),
+  })
   const remove = useMutation({
     mutationFn: (a: WaAccount) => api.waDeleteAccount(a.id),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['wa-accounts'] }),
@@ -227,7 +231,7 @@ export default function WhatsAppPage () {
           <span>Leídos: <b>{queue.data?.read ?? 0}</b></span>
           <span>Fallidos: <b className='text-red-600'>{queue.data?.failed ?? 0}</b></span>
         </div>
-        <ErrorBox error={accounts.error || toggle.error || remove.error} />
+        <ErrorBox error={accounts.error || toggle.error || newClients.error || remove.error} />
 
         {accounts.isLoading ? <Spinner /> : (
           <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
@@ -245,6 +249,12 @@ export default function WhatsAppPage () {
                     <Badge color={color}>{label}</Badge>
                   </div>
                   {a.status_detail && <div className='text-xs text-slate-600'>{a.status_detail}</div>}
+                  <label className='flex cursor-pointer items-center gap-2 text-sm' title='Apagado: sigue con sus clientes de siempre, pero los clientes nuevos van a otra cuenta'>
+                    <input type='checkbox' checked={a.accepts_new} disabled={newClients.isPending}
+                      onChange={() => newClients.mutate(a)} />
+                    Recibir clientes nuevos
+                    {!a.accepts_new && <span className='text-xs text-amber-700'>(solo sus clientes)</span>}
+                  </label>
                   <div>
                     <div className='h-2 rounded bg-slate-100'>
                       <div className={`h-2 rounded ${usage >= 1 ? 'bg-red-500' : 'bg-wa'}`} style={{ width: `${usage * 100}%` }} />
